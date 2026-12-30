@@ -1,0 +1,151 @@
+{
+    "pages": {
+        "configuration": {
+            "title": "Configuration",
+            "description": "Connect your Automatio account",
+            "tabs": [
+                {
+                    "name": "account",
+                    "title": "Accounts",
+                    "table": {
+                        "actions": [
+                            "edit",
+                            "delete"
+                        ],
+                        "header": [
+                            {
+                                "label": "Name",
+                                "field": "name"
+                            }
+                        ]
+                    },
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "required": true,
+                            "help": "A name for this account, for example main.",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "pattern": "^[a-zA-Z]\\w*$",
+                                    "errorMsg": "The name begins with a letter and holds only letters, digits and underscores."
+                                },
+                                {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "errorMsg": "The name has 1 to 100 characters."
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "API key",
+                            "field": "api_key",
+                            "required": true,
+                            "encrypted": true,
+                            "help": "Create it at https://automatio.ai/integrations?tab=api-keys and tick Agent runs.",
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200,
+                                    "errorMsg": "The API key has 1 to 200 characters."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "proxyTab",
+                    "proxy_type": true,
+                    "username": true,
+                    "password": true,
+                    "host": {
+                        "validators": [
+                            {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 4096,
+                                "errorMsg": "The host has 1 to 4096 characters."
+                            },
+                            {
+                                "type": "regex",
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.\\-]*$",
+                                "errorMsg": "Enter the host name or the IP address only."
+                            }
+                        ],
+                        "type": "text",
+                        "label": "Host",
+                        "field": "proxy_url",
+                        "required": true
+                    }
+                },
+                {
+                    "type": "loggingTab"
+                }
+            ]
+        }
+    },
+    "alerts": [
+        {
+            "name": "automatio_task",
+            "label": "Automatio: hand a task to the agent",
+            "description": "An Automatio agent does the task and its answer is stored in the lookup automatio_tasks",
+            "iconFileName": "automatio.png",
+            "customScript": "automatio_task_helper",
+            "entity": [
+                {
+                    "type": "singleSelectSplunkSearch",
+                    "label": "Account",
+                    "field": "account",
+                    "required": true,
+                    "search": "| rest /servicesNS/nobody/TA_automatio/TA_automatio_account splunk_server=local | dedup title | table title",
+                    "valueField": "title",
+                    "labelField": "title",
+                    "help": "Add one under Configuration of the Automatio Add-on."
+                },
+                {
+                    "type": "textarea",
+                    "label": "Task",
+                    "field": "task",
+                    "required": true,
+                    "help": "Describe the job in plain words. Tokens such as $name$ and $result.host$ are filled in."
+                },
+                {
+                    "type": "text",
+                    "label": "Rows to send along",
+                    "field": "rows",
+                    "required": false,
+                    "defaultValue": "0",
+                    "help": "0 to 50. This many result rows of the search are sent to Automatio with the task."
+                },
+                {
+                    "type": "text",
+                    "label": "Wait up to (minutes)",
+                    "field": "wait_minutes",
+                    "required": false,
+                    "defaultValue": "15",
+                    "help": "1 to 55. After that the task goes on in Automatio and its status stays running here."
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "name": "TA_automatio",
+        "restRoot": "TA_automatio",
+        "version": "1.0.0",
+        "displayName": "Automatio Add-on",
+        "schemaVersion": "0.0.10",
+        "supportedThemes": [
+            "light",
+            "dark"
+        ],
+        "supportedPythonVersion": [
+            "3.9",
+            "3.13"
+        ]
+    }
+}

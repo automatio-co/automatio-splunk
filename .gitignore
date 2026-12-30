@@ -1,0 +1,6 @@
+output/
+__pycache__/
+*.tar.gz
+*.spl
+node_modules/
+out/

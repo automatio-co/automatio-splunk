@@ -1,0 +1,13 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+# The alert action runs as the owner of the alert, who has to be able to store the answer.
+[collections/automatio_tasks]
+access = read : [ * ], write : [ admin, sc_admin, power, user ]
+
+[transforms/automatio_tasks]
+access = read : [ * ], write : [ admin, sc_admin ]
+
+[views]
+export = none

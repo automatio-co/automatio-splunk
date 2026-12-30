@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "Automatio Add-on",
+    "id": {
+      "group": null,
+      "name": "TA_automatio",
+      "version": "1.0.0"
+    },
+    "author": [
+      {
+        "name": "Automatio",
+        "email": "support@automatio.ai",
+        "company": "Automatio OÜ"
+      }
+    ],
+    "releaseDate": null,
+    "description": "An alert action that hands a task to an Automatio agent and stores the answer in a lookup.",
+    "classification": {
+      "intendedAudience": "IT Professionals",
+      "categories": [
+        "IT Operations"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": "MIT",
+      "text": "./LICENSES/LICENSE.txt",
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": "Automatio privacy policy",
+      "text": null,
+      "uri": "https://automatio.ai/privacy"
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": ""
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}

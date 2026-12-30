@@ -1,0 +1,5 @@
+<nav search_view="search">
+  <view name="tasks" default="true"/>
+  <view name="configuration"/>
+  <view name="search"/>
+</nav>
