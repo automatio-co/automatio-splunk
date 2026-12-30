@@ -15,6 +15,8 @@ Examples of a task:
 3. Open the add-on, go to **Configuration > Accounts**, and add an account with a name and the key. Splunk stores the key encrypted.
 4. If Splunk reaches the internet through a proxy, enter it under **Configuration > Proxy**.
 
+Splunk lets only administrators read stored keys. An alert with this action therefore has to belong to an administrator (`admin`, on Splunk Cloud `sc_admin`), or to a role with the capability `list_storage_passwords` and write access to the lookup `automatio_tasks`.
+
 ## Use
 
 Save a search as an alert, add the trigger action **Automatio: hand a task to the agent**, and fill in:
