@@ -26,7 +26,7 @@ await rest("POST", "/servicesNS/nobody/TA_automatio/search/jobs", {
 });
 
 const browser = await chromium.launch({ channel: "chrome" });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 const base = "http://localhost:8000/en-US";
 const shot = async (name, url, wait = 9000) => {
 	if (url) await page.goto(base + url, { waitUntil: "load" });
@@ -40,10 +40,18 @@ await page.press("input[name=password]", "Enter");
 await shot("home", undefined, 8000);
 await shot("configuration", "/app/TA_automatio/configuration");
 await shot("tasks", "/app/TA_automatio/tasks");
-await shot("alert", "/app/search/alert?s=%2FservicesNS%2Fnobody%2FTA_automatio%2Fsaved%2Fsearches%2FDisk%2520full");
-await page.getByText("Edit", { exact: true }).first().click().catch((error) => console.log(error.message.slice(0, 300)));
-await shot("alert-menu", undefined, 1500);
-await page.getByText("Edit Alert").first().click().catch((error) => console.log(error.message.slice(0, 300)));
-await shot("alert-edit", undefined, 5000);
-console.log((await page.locator("body").innerText()).slice(0, 1500));
+const click = (locator) => locator.first().click({ timeout: 15000 }).catch((error) => console.log(error.message.slice(0, 200)));
+await shot("search", "/app/TA_automatio/search?q=search%20index%3Dweb%20status%3D500&earliest=-15m&latest=now", 12000);
+await click(page.getByText("Got it!"));
+await click(page.getByText("Save As", { exact: true }));
+await click(page.getByText("Alert", { exact: true }));
+await shot("save-as-alert", undefined, 3000);
+await click(page.getByText("Add Actions"));
+await shot("add-actions", undefined, 2000);
+await click(page.getByText("Automatio: hand a task"));
+await page.waitForTimeout(3000);
+await page.locator("[name='action.automatio_task.param.task']").first()
+	.fill('$result.host$ reports the error "$result.message$". Search the web for the cause and describe the fix in five lines.', { timeout: 5000 })
+	.catch((error) => console.log(error.message.slice(0, 200)));
+await shot("alert-action", undefined, 2000);
 await browser.close();

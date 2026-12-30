@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { splunk: ["10.2", "9.4"] }
+      matrix: { splunk: ["10.9.0", "10.2", "9.4"] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -47,7 +47,7 @@ jobs:
       - name: No key in the files
         run: "! docker exec -u splunk splunk grep -rl 'test-key' /opt/splunk/etc/apps/TA_automatio /opt/splunk/var/log/splunk/automatio_task_modalert.log"
       - name: Pictures
-        if: matrix.splunk == '10.2'
+        if: matrix.splunk != '9.4'
         run: npm install --no-save --no-audit --no-fund playwright@1.56.1 && node tests/pictures.mjs
       - if: always()
         run: docker exec -u splunk splunk sh -c 'tail -n 40 /opt/splunk/var/log/splunk/automatio_task_modalert.log; grep -iE "automatio" /opt/splunk/var/log/splunk/splunkd.log | tail -40' || true

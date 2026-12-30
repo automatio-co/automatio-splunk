@@ -59,6 +59,6 @@ ucc-gen build --source package --ta-version 1.0.0
 ucc-gen package --path output/TA_automatio
 ```
 
-The test on GitHub runs Splunk AppInspect, installs the add-on in a real Splunk 10.2 and 9.4, and lets alerts and searches start tasks.
+The test on GitHub runs Splunk AppInspect, installs the add-on in a real Splunk 10.9, 10.2 and 9.4, and lets alerts and searches start tasks.
 
 Help: support@automatio.ai or an [issue](https://github.com/automatio-co/automatio-splunk/issues). MIT License. Splunk is a trademark of Splunk LLC. This add-on is made by Automatio, not by Splunk.
