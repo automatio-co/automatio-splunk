@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: { python-version: "3.9" }
+        with: { python-version: "3.13" }
       - run: python -m unittest tests/test_helper.py
       - run: pip install -q splunk-add-on-ucc-framework==6.6.1 && ucc-gen build --source package --ta-version 1.0.0 && ucc-gen package --path output/TA_automatio
       - name: Splunk AppInspect
