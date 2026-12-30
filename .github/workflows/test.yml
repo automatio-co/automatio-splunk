@@ -18,6 +18,7 @@ jobs:
         run: |
           python -m venv /tmp/inspect && /tmp/inspect/bin/pip install -q splunk-appinspect
           /tmp/inspect/bin/splunk-appinspect inspect TA_automatio-1.0.0.tar.gz --mode precert --included-tags cloud --output-file inspect.json --data-format json > inspect.txt
+          grep -A8 FAILURE inspect.txt || true
           tail -14 inspect.txt
           python -c "import json; s = json.load(open('inspect.json'))['summary']; assert not s['failure'] and not s['error'], s"
       - uses: actions/upload-artifact@v4
