@@ -44,7 +44,8 @@ const click = (locator) => locator.first().click({ timeout: 15000 }).catch((erro
 await shot("search", "/app/TA_automatio/search?q=search%20index%3Dweb%20status%3D500&earliest=-15m&latest=now", 12000);
 await click(page.getByText("Got it!"));
 await click(page.getByText("Save As", { exact: true }));
-await click(page.getByText("Alert", { exact: true }));
+// A hint about another product of Splunk can cover the right half of the menu.
+await page.getByText("Alert", { exact: true }).first().click({ position: { x: 12, y: 12 }, timeout: 15000 }).catch((error) => console.log(error.message.slice(0, 200)));
 await shot("save-as-alert", undefined, 3000);
 await click(page.getByText("Add Actions"));
 await shot("add-actions", undefined, 2000);

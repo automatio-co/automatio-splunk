@@ -10,6 +10,7 @@ import import_declare_test  # noqa: F401  puts the add-on's lib folder on the pa
 from automatio_client import AutomatioError, Client
 from solnlib import conf_manager
 from splunklib import client as splunk
+from splunklib.binding import HTTPError
 
 ADDON = "TA_automatio"
 COLLECTION = "automatio_tasks"
@@ -62,7 +63,15 @@ class Record:
                                  helper.splunk_uri.split("//")[-1].rsplit(":", 1)[0], port=helper.splunk_uri.rsplit(":", 1)[-1].strip("/"))
         self._rows = service.kvstore[COLLECTION].data
         self._row = {"_key": uuid.uuid4().hex, "started": time.time(), "alert": helper.settings.get("search_name") or "", "task": task, "status": "running"}
-        self._rows.insert(json.dumps(self._row))
+        # For a minute or two after Splunk starts, the KV store answers 503.
+        for attempt in range(1, 13):
+            try:
+                self._rows.insert(json.dumps(self._row))
+                return
+            except HTTPError as error:
+                if error.status != 503 or attempt == 12:
+                    raise
+                time.sleep(10)
 
     def update(self, **values):
         self._row.update(values)

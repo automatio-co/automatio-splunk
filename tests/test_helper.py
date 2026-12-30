@@ -7,10 +7,11 @@ import tempfile
 import types
 import unittest
 
-for name in ("import_declare_test", "solnlib", "solnlib.conf_manager", "splunklib", "splunklib.client"):
+for name in ("import_declare_test", "solnlib", "solnlib.conf_manager", "splunklib", "splunklib.client", "splunklib.binding"):
     sys.modules.setdefault(name, types.ModuleType(name))
 sys.modules["solnlib"].conf_manager = sys.modules["solnlib.conf_manager"]
 sys.modules["splunklib"].client = sys.modules["splunklib.client"]
+sys.modules["splunklib.binding"].HTTPError = type("HTTPError", (Exception,), {})
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "package", "bin"))
 
 from automatio_client import AutomatioError, Client  # noqa: E402
